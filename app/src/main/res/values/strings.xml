@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Minimal SymLayer Keyboard</string>
-    <string name="ime_label">Minimal SymLayer Input</string>
-    <string name="ime_settings">Minimal SymLayer Settings</string>
+    <string name="app_name">MinSymLayer (fork)</string>
+    <string name="ime_label">MinSymLayer Input</string>
+    <string name="ime_settings">MinSymLayer Settings</string>
 </resources>

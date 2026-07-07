@@ -8,11 +8,11 @@ android {
 	compileSdk = 34
 
 	defaultConfig {
-		applicationId = "io.github.rickybrent.minimal_symlayer_keyboard"
+		applicationId = "io.github.ian_h_chamberlain.minimal_symlayer_keyboard"
 		minSdk = 29
 		targetSdk = 33
 		versionCode = 1
-		versionName = "0.84"
+		versionName = "0.184"
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 	}
 

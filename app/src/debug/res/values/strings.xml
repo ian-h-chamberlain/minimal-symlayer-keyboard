@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Minimal SymLayer Kbd - Dev</string>
-    <string name="ime_label">Minimal SymLayer Kbd - Dev</string>
-    <string name="ime_settings">Minimal SymLayer Kbd Settings - Dev</string>
+    <string name="app_name">MinSymLayer (fork) - Dev</string>
+    <string name="ime_label">MinSymLayer - Dev</string>
+    <string name="ime_settings">MinSymLayer Settings - Dev</string>
 </resources>
