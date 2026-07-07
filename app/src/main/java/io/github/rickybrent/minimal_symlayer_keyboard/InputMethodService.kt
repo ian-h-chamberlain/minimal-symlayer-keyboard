@@ -391,14 +391,15 @@ class InputMethodService : AndroidInputMethodService() {
 	}
 
 	override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-		if (isInputViewActive && pickerManager?.isShowing() == true) {
-			pickerManager!!.handleKeyEvent(event) // always eat
-			return true
-		} else if (event.keyCode == KeyEvent.KEYCODE_BACK) {
-			// directly send to the app instead of dismissing our (invisible) keyboard.
-			sendDownUpKeyEvents(event.keyCode)
-			return true
+	    pickerManager?.let { picker ->
+			if (picker.isShowing()) {
+			    return picker.handleKeyEvent(event)
+			}
 		}
+
+    	if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+    		return super.onKeyDown(keyCode, event)
+    	}
 
 		updateDeviceType(event)
 		// Update modifier states
@@ -656,10 +657,15 @@ class InputMethodService : AndroidInputMethodService() {
 	}
 
 	override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-		if (isInputViewActive && pickerManager?.isShowing() == true) {
-			pickerManager!!.handleKeyEvent(event) // always eat
-			return true
+	    pickerManager?.let { picker ->
+			if (picker.isShowing()) {
+    			return picker.handleKeyEvent(event)
+			}
 		}
+
+		if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+    		return super.onKeyUp(keyCode, event)
+    	}
 
 		// Update modifier states
 		when(event.keyCode) {
